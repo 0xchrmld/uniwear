@@ -8,18 +8,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 // UniWear – Flutter client backed by Supabase. Prices are seeded from the photographed audit.
 bool _uniwearDark = false;
 
-// A calm, editorial palette: soft paper in light mode and layered charcoal in dark mode.
-Color get navy => _uniwearDark ? const Color(0xFFB8D1C7) : const Color(0xFF315653);
-Color get actionText => _uniwearDark ? const Color(0xFF202B29) : Colors.white;
-const heroNavy = Color(0xFF294744);
-const navyDeep = Color(0xFF1D3432);
-Color get gold => _uniwearDark ? const Color(0xFFD7B98E) : const Color(0xFFB38A5C);
-Color get cream => _uniwearDark ? const Color(0xFF202629) : const Color(0xFFF7F8F5);
-Color get warm => _uniwearDark ? const Color(0xFF343E40) : const Color(0xFFEEF1ED);
-Color get textDark => _uniwearDark ? const Color(0xFFEEF2EF) : const Color(0xFF202D2B);
-Color get textMuted => _uniwearDark ? const Color(0xFFADB9B5) : const Color(0xFF6D7975);
-Color get stroke => _uniwearDark ? const Color(0xFF414D4E) : const Color(0xFFE3E8E3);
-Color get white => _uniwearDark ? const Color(0xFF2A3235) : Colors.white;
+// NEUVLE-inspired: vivid university blue, crisp white, and restrained rose accents.
+Color get navy => _uniwearDark ? const Color(0xFF9DBBFF) : const Color(0xFF1554E8);
+Color get actionText => Colors.white;
+const heroNavy = Color(0xFF1554E8);
+const navyDeep = Color(0xFF103DB5);
+Color get gold => _uniwearDark ? const Color(0xFFFFA6B7) : const Color(0xFFE85D78);
+Color get cream => _uniwearDark ? const Color(0xFF191D27) : const Color(0xFFF7F9FF);
+Color get warm => _uniwearDark ? const Color(0xFF292F3D) : const Color(0xFFEDF2FF);
+Color get textDark => _uniwearDark ? const Color(0xFFF1F4FC) : const Color(0xFF1D2433);
+Color get textMuted => _uniwearDark ? const Color(0xFFADB7CC) : const Color(0xFF68738A);
+Color get stroke => _uniwearDark ? const Color(0xFF3B455B) : const Color(0xFFE1E7F2);
+Color get white => _uniwearDark ? const Color(0xFF242A37) : Colors.white;
 
 String money(int amount) {
   final source = amount.toString();
@@ -966,7 +966,7 @@ class _ShopPageState extends State<ShopPage> {
         SizedBox(height:15),SingleChildScrollView(scrollDirection:Axis.horizontal,
           child:Row(children:['All','Senior High','College','Integrated'].map((s)=>Padding(
             padding:const EdgeInsets.only(right:8),child:ChoiceChip(label:Text(s),selected:section==s,
-              selectedColor:_uniwearDark ? const Color(0xFF40514D) : const Color(0xFFE5ECE7),backgroundColor:white,
+              selectedColor:_uniwearDark ? const Color(0xFF35466F) : const Color(0xFFDCE7FF),backgroundColor:white,
               onSelected:(_)=>setState((){section=s;group='All';})))).toList())),
         SizedBox(height:8),SingleChildScrollView(scrollDirection:Axis.horizontal,
           child:Row(children:['All','Male','Female','Accessories','P.E.'].map((s)=>Padding(
@@ -1002,9 +1002,9 @@ class _ProductPageState extends State<ProductPage> {
         SizedBox(height:7),Text(p.description,style:TextStyle(color:textMuted,fontSize:13,height:1.55)),
         if(p.illustration||p.needsVerification)...[SizedBox(height:10),
           Container(padding:const EdgeInsets.all(10),decoration:BoxDecoration(
-            color:_uniwearDark ? const Color(0xFF494237) : const Color(0xFFF5EEE3),borderRadius:BorderRadius.circular(12)),
+            color:_uniwearDark ? const Color(0xFF49313D) : const Color(0xFFFFEDF1),borderRadius:BorderRadius.circular(12)),
             child:Text(p.illustration?'Illustrative image — supplier product photo has not been verified.':'Photo category needs supplier verification before live use.',
-              style:TextStyle(color:_uniwearDark ? const Color(0xFFE1C69D) : const Color(0xFF806344),fontSize:11,height:1.35)))],
+              style:TextStyle(color:_uniwearDark ? const Color(0xFFFFB7C5) : const Color(0xFF9B4357),fontSize:11,height:1.35)))],
         if(p.sources.isNotEmpty)...[SizedBox(height:10),TextButton.icon(
           onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>SourceGalleryPage(
             selected:p.sources.map((n)=>n).toList()))),
@@ -1017,7 +1017,7 @@ class _ProductPageState extends State<ProductPage> {
           style:TextStyle(fontSize:12,color:textMuted)))
         else Wrap(spacing:8,runSpacing:8,children:p.prices.entries.map((entry)=>ChoiceChip(
           label:Text('${entry.key} · ${money(entry.value)}'),selected:size==entry.key,
-          selectedColor:_uniwearDark ? const Color(0xFF40514D) : const Color(0xFFE5ECE7),backgroundColor:white,
+          selectedColor:_uniwearDark ? const Color(0xFF35466F) : const Color(0xFFDCE7FF),backgroundColor:white,
           onSelected:(_)=>setState(()=>size=entry.key))).toList()),
         SizedBox(height:21),Row(children:[Expanded(child:SectionTitle('Quantity')),
           IconButton.filledTonal(onPressed:qty>1?()=>setState(()=>qty--):null,icon:Icon(Icons.remove)),
