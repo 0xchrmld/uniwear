@@ -7,17 +7,19 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 // UniWear – Flutter client backed by Supabase. Prices are seeded from the photographed audit.
 bool _uniwearDark = false;
-Color get navy => _uniwearDark ? const Color(0xFFB6CEE8) : const Color(0xFF1C3447);
-Color get actionText => _uniwearDark ? const Color(0xFF112838) : Colors.white;
-const heroNavy = Color(0xFF1C3447);
-const navyDeep = Color(0xFF112838);
-Color get gold => _uniwearDark ? const Color(0xFFE2BC86) : const Color(0xFFC5A071);
-Color get cream => _uniwearDark ? const Color(0xFF111A24) : const Color(0xFFFAF8F5);
-Color get warm => _uniwearDark ? const Color(0xFF263340) : const Color(0xFFF2EFEB);
-Color get textDark => _uniwearDark ? const Color(0xFFF0F3F6) : const Color(0xFF21303A);
-Color get textMuted => _uniwearDark ? const Color(0xFFB0BBC7) : const Color(0xFF737D83);
-Color get stroke => _uniwearDark ? const Color(0xFF34424F) : const Color(0xFFECE8E3);
-Color get white => _uniwearDark ? const Color(0xFF1C2834) : Colors.white;
+
+// A calm, editorial palette: soft paper in light mode and layered charcoal in dark mode.
+Color get navy => _uniwearDark ? const Color(0xFFB8D1C7) : const Color(0xFF315653);
+Color get actionText => _uniwearDark ? const Color(0xFF202B29) : Colors.white;
+const heroNavy = Color(0xFF294744);
+const navyDeep = Color(0xFF1D3432);
+Color get gold => _uniwearDark ? const Color(0xFFD7B98E) : const Color(0xFFB38A5C);
+Color get cream => _uniwearDark ? const Color(0xFF202629) : const Color(0xFFF7F8F5);
+Color get warm => _uniwearDark ? const Color(0xFF343E40) : const Color(0xFFEEF1ED);
+Color get textDark => _uniwearDark ? const Color(0xFFEEF2EF) : const Color(0xFF202D2B);
+Color get textMuted => _uniwearDark ? const Color(0xFFADB9B5) : const Color(0xFF6D7975);
+Color get stroke => _uniwearDark ? const Color(0xFF414D4E) : const Color(0xFFE3E8E3);
+Color get white => _uniwearDark ? const Color(0xFF2A3235) : Colors.white;
 
 String money(int amount) {
   final source = amount.toString();
@@ -386,31 +388,100 @@ class _UniWearAppState extends State<UniWearApp> {
     themeAnimationDuration:Duration(milliseconds:260),
     themeAnimationCurve:Curves.easeInOutCubic,
     themeMode:store.darkMode ? ThemeMode.dark : ThemeMode.light,
-    theme:ThemeData(useMaterial3:true,brightness:store.darkMode ? Brightness.dark : Brightness.light,
+    theme:ThemeData(
+      useMaterial3:true,
+      brightness:store.darkMode ? Brightness.dark : Brightness.light,
       splashFactory:InkRipple.splashFactory,
       scaffoldBackgroundColor:cream,
-      colorScheme:ColorScheme.fromSeed(seedColor:navy,
+      canvasColor:cream,
+      dividerColor:stroke,
+      colorScheme:ColorScheme.fromSeed(
+        seedColor:navy,
         brightness:store.darkMode ? Brightness.dark : Brightness.light,
-        primary:navy,surface:cream),
-      textTheme:TextTheme(bodyLarge:TextStyle(color:textDark),bodyMedium:TextStyle(color:textDark)),
-      appBarTheme:AppBarTheme(backgroundColor:cream,foregroundColor:navy,
-        elevation:0,scrolledUnderElevation:0,titleTextStyle:TextStyle(color:textDark,fontSize:20,fontWeight:FontWeight.w800)),
+        primary:navy,
+        surface:white,
+      ).copyWith(
+        onSurface:textDark,
+        outline:stroke,
+        surfaceContainerLowest:cream,
+        surfaceContainerLow:warm,
+        surfaceContainer:white,
+      ),
+      textTheme:ThemeData(brightness:store.darkMode ? Brightness.dark : Brightness.light)
+        .textTheme.apply(
+          bodyColor:textDark,
+          displayColor:textDark,
+          fontFamily:'Avenir Next',
+        ),
+      appBarTheme:AppBarTheme(
+        backgroundColor:cream,
+        foregroundColor:textDark,
+        surfaceTintColor:Colors.transparent,
+        elevation:0,
+        scrolledUnderElevation:0,
+        titleTextStyle:TextStyle(
+          color:textDark,fontSize:19,fontWeight:FontWeight.w700,letterSpacing:-.3,
+        ),
+      ),
       pageTransitionsTheme:PageTransitionsTheme(builders:{
         TargetPlatform.iOS:CupertinoPageTransitionsBuilder(),
         TargetPlatform.android:ZoomPageTransitionsBuilder(),
       }),
-      cardTheme:CardThemeData(color:white,elevation:0,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(20))),
-      filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(backgroundColor:navy,
-        foregroundColor:actionText,minimumSize:const Size(10,54),
+      cardTheme:CardThemeData(
+        color:white,
+        surfaceTintColor:Colors.transparent,
+        elevation:0,
+        margin:EdgeInsets.zero,
+        shape:RoundedRectangleBorder(
+          borderRadius:BorderRadius.circular(18),
+          side:BorderSide(color:stroke),
+        ),
+      ),
+      filledButtonTheme:FilledButtonThemeData(style:FilledButton.styleFrom(
+        backgroundColor:navy,
+        foregroundColor:actionText,
+        minimumSize:const Size(10,52),
+        elevation:0,
         animationDuration:const Duration(milliseconds:160),
-        shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15)))),
-      inputDecorationTheme:InputDecorationTheme(filled:true,fillColor:white,
+        textStyle:const TextStyle(fontWeight:FontWeight.w700,letterSpacing:.1),
+        shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(14)),
+      )),
+      inputDecorationTheme:InputDecorationTheme(
+        filled:true,
+        fillColor:white,
+        hintStyle:TextStyle(color:textMuted,fontSize:13),
+        labelStyle:TextStyle(color:textMuted),
         contentPadding:const EdgeInsets.symmetric(horizontal:16,vertical:15),
-        border:OutlineInputBorder(borderRadius:BorderRadius.circular(14),borderSide:BorderSide(color:stroke)),
-        enabledBorder:OutlineInputBorder(borderRadius:BorderRadius.circular(14),borderSide:BorderSide(color:stroke))),
-      navigationBarTheme:NavigationBarThemeData(backgroundColor:white,indicatorColor:_uniwearDark ? const Color(0xFF344759) : const Color(0xFFE9E3DC),
+        border:OutlineInputBorder(
+          borderRadius:BorderRadius.circular(14),
+          borderSide:BorderSide(color:stroke),
+        ),
+        enabledBorder:OutlineInputBorder(
+          borderRadius:BorderRadius.circular(14),
+          borderSide:BorderSide(color:stroke),
+        ),
+        focusedBorder:OutlineInputBorder(
+          borderRadius:BorderRadius.circular(14),
+          borderSide:BorderSide(color:navy,width:1.4),
+        ),
+      ),
+      navigationBarTheme:NavigationBarThemeData(
+        backgroundColor:white,
+        surfaceTintColor:Colors.transparent,
+        indicatorColor:_uniwearDark ? const Color(0xFF3B4B47) : const Color(0xFFE5ECE7),
         labelTextStyle:WidgetStateProperty.resolveWith((states)=>TextStyle(
-          color:states.contains(WidgetState.selected)?navy:textMuted,fontSize:11,fontWeight:FontWeight.w700)))),
+          color:states.contains(WidgetState.selected)?navy:textMuted,
+          fontSize:11,fontWeight:FontWeight.w700,
+        )),
+      ),
+      chipTheme:ChipThemeData(
+        backgroundColor:white,
+        selectedColor:_uniwearDark ? const Color(0xFF3B4B47) : const Color(0xFFE5ECE7),
+        side:BorderSide(color:stroke),
+        labelStyle:TextStyle(color:textDark,fontSize:12),
+        shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(11)),
+      ),
+    ),
     home: !store.loaded
       ? const Scaffold(body: Center(child: CircularProgressIndicator()))
       : store.signedIn && store.errorMessage != null
