@@ -861,14 +861,14 @@ class ProductTile extends StatelessWidget {
   final UniformProduct product;final AppStore store;
   @override Widget build(BuildContext context)=>InkWell(onTap:()=>openProduct(context,store,product),
     borderRadius:BorderRadius.circular(20),child:Container(
-      padding:const EdgeInsets.all(9),
-      decoration:BoxDecoration(color:white,borderRadius:BorderRadius.circular(20),
-        border:Border.all(color:stroke)),
+      padding:const EdgeInsets.all(11),
+      decoration:BoxDecoration(color:white,borderRadius:BorderRadius.circular(18),
+        border:Border.all(color:stroke)), 
       child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Expanded(child:SizedBox(width:double.infinity,child:ProductArt(product,radius:14))),
-        SizedBox(height:9),
+        Expanded(child:SizedBox(width:double.infinity,child:ProductArt(product,radius:12))),
+        SizedBox(height:11),
         Text(product.name,maxLines:1,overflow:TextOverflow.ellipsis,
-          style:TextStyle(fontSize:13,fontWeight:FontWeight.w800,color:textDark)),
+          style:TextStyle(fontSize:13,fontWeight:FontWeight.w700,color:textDark,letterSpacing:-.15)),
         SizedBox(height:3),
         Text(product.section,maxLines:1,overflow:TextOverflow.ellipsis,
           style:TextStyle(fontSize:11,color:textMuted)),
@@ -889,7 +889,8 @@ class HomePage extends StatelessWidget {
         color:textDark,letterSpacing:-1.1)),Spacer(),CartButton(store:store)]),
       SizedBox(height:21),
       Container(height:192,clipBehavior:Clip.antiAlias,decoration:BoxDecoration(
-        gradient:LinearGradient(colors:[heroNavy,navyDeep]),borderRadius:BorderRadius.circular(25)),
+        gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,
+           colors:[heroNavy,navyDeep]),borderRadius:BorderRadius.circular(21)),
         child:Stack(children:[
           Positioned(top:-35,right:-44,child:Container(width:218,height:218,
             decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:gold.withOpacity(.38),width:34)))),
@@ -965,7 +966,7 @@ class _ShopPageState extends State<ShopPage> {
         SizedBox(height:15),SingleChildScrollView(scrollDirection:Axis.horizontal,
           child:Row(children:['All','Senior High','College','Integrated'].map((s)=>Padding(
             padding:const EdgeInsets.only(right:8),child:ChoiceChip(label:Text(s),selected:section==s,
-              selectedColor:_uniwearDark ? const Color(0xFF425264) : const Color(0xFFE8DCCC),backgroundColor:white,
+              selectedColor:_uniwearDark ? const Color(0xFF40514D) : const Color(0xFFE5ECE7),backgroundColor:white,
               onSelected:(_)=>setState((){section=s;group='All';})))).toList())),
         SizedBox(height:8),SingleChildScrollView(scrollDirection:Axis.horizontal,
           child:Row(children:['All','Male','Female','Accessories','P.E.'].map((s)=>Padding(
@@ -1001,9 +1002,9 @@ class _ProductPageState extends State<ProductPage> {
         SizedBox(height:7),Text(p.description,style:TextStyle(color:textMuted,fontSize:13,height:1.55)),
         if(p.illustration||p.needsVerification)...[SizedBox(height:10),
           Container(padding:const EdgeInsets.all(10),decoration:BoxDecoration(
-            color:_uniwearDark ? const Color(0xFF463B2B) : const Color(0xFFFFF3E4),borderRadius:BorderRadius.circular(12)),
+            color:_uniwearDark ? const Color(0xFF494237) : const Color(0xFFF5EEE3),borderRadius:BorderRadius.circular(12)),
             child:Text(p.illustration?'Illustrative image — supplier product photo has not been verified.':'Photo category needs supplier verification before live use.',
-              style:TextStyle(color:Color(0xFF88633A),fontSize:11,height:1.35)))],
+              style:TextStyle(color:_uniwearDark ? const Color(0xFFE1C69D) : const Color(0xFF806344),fontSize:11,height:1.35)))],
         if(p.sources.isNotEmpty)...[SizedBox(height:10),TextButton.icon(
           onPressed:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>SourceGalleryPage(
             selected:p.sources.map((n)=>n).toList()))),
@@ -1016,7 +1017,7 @@ class _ProductPageState extends State<ProductPage> {
           style:TextStyle(fontSize:12,color:textMuted)))
         else Wrap(spacing:8,runSpacing:8,children:p.prices.entries.map((entry)=>ChoiceChip(
           label:Text('${entry.key} · ${money(entry.value)}'),selected:size==entry.key,
-          selectedColor:_uniwearDark ? const Color(0xFF425264) : const Color(0xFFE6D9C9),backgroundColor:white,
+          selectedColor:_uniwearDark ? const Color(0xFF40514D) : const Color(0xFFE5ECE7),backgroundColor:white,
           onSelected:(_)=>setState(()=>size=entry.key))).toList()),
         SizedBox(height:21),Row(children:[Expanded(child:SectionTitle('Quantity')),
           IconButton.filledTonal(onPressed:qty>1?()=>setState(()=>qty--):null,icon:Icon(Icons.remove)),
