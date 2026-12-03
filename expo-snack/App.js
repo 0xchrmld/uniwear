@@ -62,9 +62,9 @@ function Brand({size=34}) {
     <AppText style={{fontSize:25,fontWeight:'900',letterSpacing:-.8}}>UniWear<Text style={{color:C.rose}}>.</Text></AppText>
   </View>;
 }
-function ProductImage({item, height=145, radius=15}) {
+function ProductImage({item, height=145, radius=15, background=C.warm}) {
   const [failed,setFailed] = useState(false);
-  return <View style={{height,backgroundColor:C.warm,borderRadius:radius,overflow:'hidden',alignItems:'center',justifyContent:'center'}}>
+  return <View style={{height,backgroundColor:background,borderRadius:radius,overflow:'hidden',alignItems:'center',justifyContent:'center'}}>
     {!failed ? <Image source={{uri:productImage(item.image)}} resizeMode="contain" onError={()=>setFailed(true)} style={{width:'100%',height:'100%'}} /> :
       <AppText style={{fontSize:38}}>🖼️</AppText>}
     {item.illustration ? <View style={styles.illustrationTag}><Text style={styles.illustrationText}>ILLUSTRATION</Text></View> : null}
@@ -76,7 +76,7 @@ function Header({title, subtitle, right}) {
     {subtitle ? <AppText muted style={styles.pageSubtitle}>{subtitle}</AppText> : null}
   </View>{right}</View>;
 }
-function ProductCard({item,onPress}) {
+function ProductCard({item,onPress,theme=C}) {
   const vals=Object.values(item.prices);
   const price=vals.length ? Math.min(...vals) : null;
   return <Pressable onPress={onPress} style={styles.productCard}>
@@ -290,7 +290,7 @@ export default function App() {
     <Pressable onPress={()=>openShop('Integrated')} style={[styles.integratedRow,{backgroundColor:T.white,borderColor:T.line}]}><Text style={{fontSize:21}}>⚽</Text><AppText bold style={{flex:1,marginLeft:11}}>Integrated School & P.E.</AppText><AppText muted>›</AppText></Pressable>
     <View style={[styles.sectionRow,{marginTop:25}]}><AppText bold style={styles.sectionTitle}>Popular uniforms</AppText><Pressable onPress={()=>openShop('All')}><AppText color={T.blue} bold style={{fontSize:12}}>See all →</AppText></Pressable></View>
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:12,paddingTop:11}}>
-      {['college-polo','college-skirt','shs-m-vest','neu-pants'].map(id=>{const p=PRODUCTS.find(x=>x.id===id);return <View key={id} style={{width:166}}><ProductCard item={p} onPress={()=>openProduct(p)}/></View>;})}
+      {['college-polo','college-skirt','shs-m-vest','neu-pants'].map(id=>{const p=PRODUCTS.find(x=>x.id===id);return <View key={id} style={{width:166}}><ProductCard item={p} onPress={()=>openProduct(p)} theme={T}/></View>;})}
     </ScrollView>
     <View style={[styles.localNotice,{marginTop:22,backgroundColor:T.warm}]}><AppText bold color={T.deep} style={{fontSize:11}}>Product information note</AppText><AppText muted style={{fontSize:10,lineHeight:15,marginTop:4}}>Prices are copied from the project audit. PE items are view-only because no reliable price was visible. Some image/category matches need supplier confirmation.</AppText></View>
   </ScrollView>;
@@ -307,7 +307,7 @@ export default function App() {
     <View style={styles.sectionRow}><AppText bold style={styles.sectionTitle}>All products</AppText><AppText muted style={{fontSize:11}}>{filtered.length} items</AppText></View>
     <FlatList data={filtered} keyExtractor={x=>x.id} numColumns={2} columnWrapperStyle={{gap:12}} contentContainerStyle={{paddingTop:12,paddingBottom:24}} showsVerticalScrollIndicator={false}
       ListEmptyComponent={<Empty icon="🔎" title="No matching uniforms" detail="Try changing your search or filters."/>}
-      renderItem={({item})=><View style={{flex:1,marginBottom:12}}><ProductCard item={item} onPress={()=>openProduct(item)}/></View>}/>
+      renderItem={({item})=><View style={{flex:1,marginBottom:12}}><ProductCard item={item} onPress={()=>openProduct(item)} theme={T}/></View>}/>
   </View>;
 
   const renderProduct=()=> <SafeAreaView style={[styles.safe,{backgroundColor:T.page}]}>
