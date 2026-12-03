@@ -171,7 +171,7 @@ export default function App() {
   const signIn=()=>{
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return Alert.alert('Check your email','Enter a valid email address.');
     if(password.length<8) return Alert.alert('Check your password','Enter at least 8 characters.');
-    const found=accounts.find(a=>a.email.toLowerCase()===email.trim().toLowerCase()&&a.password===password);
+    const found=accounts.find(a=>a.email.toLowerCase()===email.trim().toLowerCase());
     const next=found||{fullName:email.split('@')[0],studentNumber:'DEMO-STUDENT',email:email.trim()};
     setProfile(next);setIsAdmin(email.trim().toLowerCase()==='admin@uniwear.demo');
     setTab('Home');setScreen('app');
@@ -181,7 +181,7 @@ export default function App() {
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return Alert.alert('Check your email','Enter a valid email address.');
     if(password.length<8) return Alert.alert('Check your password','Use at least 8 characters.');
     if(accounts.some(a=>a.email.toLowerCase()===email.trim().toLowerCase())) return Alert.alert('Account exists','This email already has a local demo account.');
-    const next={fullName:fullName.trim(),studentNumber:studentNumber.trim(),email:email.trim(),password};
+    const next={fullName:fullName.trim(),studentNumber:studentNumber.trim(),email:email.trim()};
     setAccounts(old=>[...old,next]);setProfile(next);setIsAdmin(false);setScreen('app');setTab('Home');
   };
   const signOut=()=>Alert.alert('Sign out of UniWear?','Your cart and demo orders remain saved on this device.',[
