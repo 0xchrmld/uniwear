@@ -47,9 +47,10 @@ const LEVELS = ['All','Senior High','College','Integrated'];
 const GROUPS = ['All','Male','Female','Accessories','P.E.'];
 const ORDER_STEPS = ['Pending','Confirmed','Preparing','Ready for Pickup','Completed'];
 const money = (n) => '₱' + Number(n || 0).toLocaleString('en-PH');
+let ACTIVE_THEME = C;
 
 function AppText({children, style, muted=false, bold=false, color}) {
-  return <Text style={[{color: color || (muted ? C.muted : C.ink)}, bold && {fontWeight:'800'}, style]}>{children}</Text>;
+  return <Text style={[{color: color || (muted ? ACTIVE_THEME.muted : ACTIVE_THEME.ink)}, bold && {fontWeight:'800'}, style]}>{children}</Text>;
 }
 function Button({title, onPress, secondary=false, disabled=false, style}) {
   return <Pressable disabled={disabled} onPress={onPress} style={[styles.button, secondary && styles.buttonSecondary, disabled && {opacity:.45}, style]}>
@@ -123,6 +124,7 @@ export default function App() {
   const [adminFilter,setAdminFilter]=useState('All');
 
   const T = dark ? DARK : C;
+  ACTIVE_THEME = T;
   const totalQty=cart.reduce((s,x)=>s+x.quantity,0);
   const total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
 
